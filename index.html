@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>TPLG</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- ECRAN TITRE -->
+        <div id="title-screen" class="screen active">
+            <div class="title-logo">TPLG</div>
+            <div class="title-subtitle">Le jeu de tes potes</div>
+            <button class="btn-start" onclick="showScreen('select-screen')">JOUER</button>
+        </div>
+
+        <!-- ECRAN SELECTION PERSO -->
+        <div id="select-screen" class="screen">
+            <h2 class="select-title">CHOISIS TON PERSO</h2>
+            <div class="character-grid" id="character-grid"></div>
+            <button class="btn-back" onclick="showScreen('title-screen')">RETOUR</button>
+        </div>
+
+        <!-- ECRAN DE JEU -->
+        <div id="game-screen" class="screen">
+            <div class="game-hud">
+                <div class="hud-name" id="hud-name"></div>
+                <div class="hud-score">SCORE: <span id="hud-score">0</span></div>
+                <div class="hud-timer" id="hud-timer">10</div>
+            </div>
+            <div class="game-scene" id="game-scene">
+                <canvas id="game-canvas"></canvas>
+                <div class="game-instruction" id="game-instruction"></div>
+            </div>
+            <div class="game-action">
+                <button class="btn-action" id="btn-action">APPUIE !</button>
+            </div>
+        </div>
+
+        <!-- ECRAN CINEMATIQUE -->
+        <div id="cinematic-screen" class="screen">
+            <div class="cinematic-scene" id="cinematic-scene">
+                <canvas id="cinematic-canvas"></canvas>
+                <div class="cinematic-text" id="cinematic-text"></div>
+            </div>
+            <button class="btn-action btn-cinematic" id="btn-cinematic">CONTINUER</button>
+        </div>
+
+        <!-- ECRAN SCORE -->
+        <div id="score-screen" class="screen">
+            <h2 class="score-title" id="score-title"></h2>
+            <div class="score-value" id="score-value"></div>
+            <div class="score-comment" id="score-comment"></div>
+            <div class="score-buttons">
+                <button class="btn-start" onclick="restartGame()">REJOUER</button>
+                <button class="btn-back" onclick="goToSelect()">AUTRE PERSO</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
