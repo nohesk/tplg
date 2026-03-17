@@ -107,6 +107,34 @@ function init() {
     ctx = canvas.getContext('2d');
     loadAssets();
     buildCharacterGrid();
+    buildTitleCharacters();
+}
+
+function buildTitleCharacters() {
+    const container = document.getElementById('title-characters');
+    container.innerHTML = '';
+
+    // Positions dispersées sur l'écran (en %)
+    const positions = [
+        { left: '2%',  top: '8%' },   // peurrchi - haut gauche
+        { left: '70%', top: '5%' },   // matu - haut droite
+        { left: '5%',  top: '35%' },  // hiarmon - milieu gauche
+        { left: '72%', top: '30%' },  // medar - milieu droite
+        { left: '0%',  top: '62%' },  // mahefa - bas gauche
+        { left: '68%', top: '58%' },  // dams - bas droite
+        { left: '15%', top: '78%' },  // noeh - très bas gauche
+        { left: '60%', top: '80%' },  // murad - très bas droite
+    ];
+
+    CHARACTERS.forEach((char, i) => {
+        const img = document.createElement('img');
+        img.src = `assets/characters/${char.id}.png`;
+        img.alt = char.name;
+        img.className = 'title-char-img';
+        img.style.left = positions[i].left;
+        img.style.top = positions[i].top;
+        container.appendChild(img);
+    });
 }
 
 function loadAssets() {
@@ -155,18 +183,14 @@ function buildCharacterGrid() {
             card.onclick = () => startCinematic();
         }
 
-        let imgHtml;
-        if (char.id === 'noeh' && noehCharImg && noehCharImg.complete && noehCharImg.naturalWidth > 0) {
-            imgHtml = `<img src="assets/characters/noeh.png" alt="Noeh">`;
-        } else {
-            imgHtml = `<span class="char-card-placeholder">${char.emoji}</span>`;
-        }
+        // Tous les persos ont une image maintenant
+        const imgHtml = `<img src="assets/characters/${char.id}.png" alt="${char.name}">`;
 
         card.innerHTML = `
             ${char.locked ? '<div class="char-lock">🔒</div>' : ''}
             <div class="char-card-img">${imgHtml}</div>
             <div class="char-card-name">${char.name}</div>
-            <div class="char-card-action">${char.action}</div>
+            ${!char.locked ? `<div class="char-card-action">${char.action}</div>` : ''}
         `;
         grid.appendChild(card);
     });
@@ -635,18 +659,21 @@ function showVictoryAnimation() {
             endCtx.drawImage(tokoArreteImg, tokoX, tokoY, tokoW, tokoH);
         }
 
-        // Big flashing text
+        // Big flashing text - sized for mobile
+        const fontSize1 = Math.min(w * 0.06, 32);
+        const fontSize2 = Math.min(w * 0.04, 20);
         endCtx.globalAlpha = 0.7 + Math.abs(flash) * 0.3;
         endCtx.fillStyle = flash > 0 ? '#ff4444' : '#4444ff';
-        endCtx.font = `bold ${Math.min(w * 0.08, 40)}px 'Press Start 2P', monospace`;
+        endCtx.font = `bold ${fontSize1}px 'Press Start 2P', monospace`;
         endCtx.textAlign = 'center';
         endCtx.textBaseline = 'middle';
-        endCtx.fillText('🚨 POLICE 🚨', w / 2, h * 0.15);
+        endCtx.fillText('POLICE', w / 2, h * 0.12);
 
         endCtx.fillStyle = '#fff';
         endCtx.globalAlpha = 1;
-        endCtx.font = `bold ${Math.min(w * 0.06, 28)}px 'Press Start 2P', monospace`;
-        endCtx.fillText('TOKO SE FAIT ARRÊTER', w / 2, h * 0.22);
+        endCtx.font = `bold ${fontSize2}px 'Press Start 2P', monospace`;
+        endCtx.fillText('TOKO SE FAIT', w / 2, h * 0.19);
+        endCtx.fillText('ARRETER', w / 2, h * 0.24);
 
         if (flameParticles.length > 150) flameParticles = flameParticles.slice(-100);
 
